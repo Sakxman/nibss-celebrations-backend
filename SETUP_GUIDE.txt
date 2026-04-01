@@ -1,0 +1,55 @@
+# NIBSS Backend — Render.com Deployment Guide
+
+## What This Does
+This backend server runs 24/7 on Render.com (free).
+It sends birthday and holiday emails automatically every day at 8:00 AM Nigeria time —
+even when your computer is completely off.
+
+---
+
+## Step 1 — Create a GitHub Account (if you don't have one)
+Go to github.com and sign up free.
+
+## Step 2 — Upload the backend to GitHub
+1. Go to github.com → click "New repository"
+2. Name it: nibss-celebrations-backend
+3. Click "Create repository"
+4. Upload all files from this "nibss-backend" folder
+
+## Step 3 — Deploy on Render.com
+1. Go to render.com → sign in with Google
+2. Click "New +" → "Web Service"
+3. Connect your GitHub account → select "nibss-celebrations-backend"
+4. Fill in these settings:
+   - Name: nibss-celebrations
+   - Environment: Node
+   - Build Command: npm install
+   - Start Command: npm start
+5. Click "Create Web Service"
+6. Wait 2-3 minutes — you'll get a URL like: https://nibss-celebrations.onrender.com
+
+## Step 4 — Add Gmail Password
+1. In Render dashboard → click your service → "Environment"
+2. Add these two variables:
+   - Key: GMAIL_USER    Value: your-gmail@gmail.com
+   - Key: GMAIL_PASS    Value: (your Gmail App Password — see below)
+3. Click "Save Changes"
+
+## How to get Gmail App Password:
+1. Go to myaccount.google.com
+2. Click "Security"
+3. Turn on "2-Step Verification" if not already on
+4. Search for "App passwords" → click it
+5. Select app: "Mail", Select device: "Other" → type "NIBSS"
+6. Click "Generate" → copy the 16-character password
+7. Paste that as your GMAIL_PASS in Render
+
+## Step 5 — Connect the website
+1. Open your Netlify site
+2. Go to Settings
+3. Paste your Render URL (e.g. https://nibss-celebrations.onrender.com)
+4. Click "Save & Connect"
+5. Click "Test Connection" — it should say "Connected!"
+
+---
+You're done! The system will now send emails automatically every day at 8:00 AM.
